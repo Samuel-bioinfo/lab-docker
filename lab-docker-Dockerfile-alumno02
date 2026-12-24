@@ -1,0 +1,12 @@
+# Imagen base: Python 3.11 ligera
+FROM python:3.11-slim
+
+# Paquetes necesarios para ejecutar el notebook
+RUN pip install --no-cache-dir jupyter numpy numba
+
+# Directorio de trabajo y copia del notebook
+WORKDIR /app
+COPY reduc-operation-array-alumno02.ipynb /app/
+
+# Comando por defecto: ejecutar el notebook con ipython (tamano 100000)
+CMD ["ipython", "/app/reduc-operation-array-alumno02.ipynb", "100000"]
